@@ -12,13 +12,19 @@ let currentIndex = 0;
 let currentWords = [];
 
 // === 初始化 ===
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
   initLogin();
   initStore();
   safeGenerateWeeks();
   bindTrainerButtons();
   bindRecorderButtons();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
 
 // === 🧱 永不錯過的週次生成 ===
 function safeGenerateWeeks(attempt = 1) {
